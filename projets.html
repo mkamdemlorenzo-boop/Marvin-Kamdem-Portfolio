@@ -196,8 +196,35 @@ footer a { color:var(--accent); }
     <button class="filter-btn active" data-filter="all">Tous</button>
     <button class="filter-btn" data-filter="perso">Personnels</button>
     <button class="filter-btn" data-filter="acad">Académique</button>
+    <button class="filter-btn" data-filter="stage">Stage</button>
   </div>
   <div class="projects-grid">
+
+    <div data-cat="perso" class="reveal">
+    <a href="base-roulante.html" class="proj-card-link">
+      <div class="proj-card">
+        <div class="proj-img" style="--c1:#0B1A2E;--c2:#1A5C8A;"><img src="base-roulante.jpg" alt="Base Roulante Omnidirectionnelle" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="proj-body">
+          <span class="proj-badge badge-perso">Personnel · Conçu seul</span>
+          <h3>Base Roulante Omnidirectionnelle</h3>
+          <p>Base à roues mecanum pilotée par manette, avec ESP32, ultrason, détecteur de présence et châssis 3D. Conçue seule.</p>
+          <div class="proj-tags"><span class="proj-tag">ESP32</span><span class="proj-tag">Mecanum</span><span class="proj-tag">SolidWorks</span></div>
+        </div>
+      </div>
+    </a></div>
+
+    <div data-cat="stage" class="reveal">
+    <a href="fraisage-cnc.html" class="proj-card-link">
+      <div class="proj-card">
+        <div class="proj-img" style="--c1:#1A1230;--c2:#4A2E8A;"><img src="fraisage-cnc.jpg" alt="Fraisage CNC — Gearforge" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="proj-body">
+          <span class="proj-badge badge-perso">Stage · Gearforge</span>
+          <h3>Fraisage CNC — Gearforge</h3>
+          <p>Prise en main d’une fraiseuse CNC Cubiko : réglage des commandes et des paramètres de coupe pour un prototype de carte.</p>
+          <div class="proj-tags"><span class="proj-tag">CNC</span><span class="proj-tag">Prototypage</span></div>
+        </div>
+      </div>
+    </a></div>
 
     <div data-cat="perso" class="reveal">
     <a href="bras-robotise.html" class="proj-card-link">

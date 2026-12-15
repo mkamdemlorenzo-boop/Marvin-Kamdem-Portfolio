@@ -183,8 +183,15 @@ footer a { color:var(--accent); }
 .spec-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--txt2);margin-bottom:.4rem;}
 .spec-value{font-size:.95rem;font-weight:600;color:var(--acl);}
 .detail-section{margin-bottom:2.5rem;}
-.detail-section h2{font-size:1.3rem;color:var(--navy);margin-bottom:1rem;padding-bottom:.5rem;border-bottom:2px solid var(--border);}
+.detail-section h2{font-size:1.3rem;color:var(--acl);margin-bottom:1rem;padding-bottom:.5rem;border-bottom:2px solid var(--border);}
 .detail-section p{color:var(--txt2);line-height:1.75;font-size:.92rem;}
+</style>
+<style>
+.media-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,320px));gap:1rem;margin:1.2rem 0;}
+.media-row img{width:100%;border-radius:12px;border:1px solid var(--border);display:block;background:#0B1A2E;}
+.media-cap{font-size:.78rem;color:var(--txt2);margin-top:.4rem;}
+.vid-wrap{max-width:360px;margin:1.2rem 0;}
+.vid-wrap video{width:100%;border-radius:12px;border:1px solid var(--border);background:#000;}
 </style>
 </head>
 <body>
@@ -221,13 +228,14 @@ footer a { color:var(--accent); }
 
   <div class="detail-section"><h2>Conception</h2><p>Modélisation paramétrique avancée de chaque composant du bras — bras, avant-bras, poignet et pince — avec des relations et contraintes géométriques précises permettant une modification rapide de la géométrie.</p></div><div class="detail-section"><h2>Assemblage</h2><p>Gestion rigoureuse des contraintes d'assemblage (coïncidence, concentricité, distance) pour assurer un mouvement fluide entre les axes. Vérification des interférences et des zones de collision.</p></div><div class="detail-section"><h2>Cotation</h2><p>Application de la cotation fonctionnelle ISO sur toutes les pièces critiques — ajustements précis pour les axes de rotation, tolérances sur les surfaces de contact de la pince.</p></div><div class="detail-section"><h2>Simulation</h2><p>Simulation cinématique intégrale du mouvement du bras sur SolidWorks Motion — validation de l'amplitude de mouvement, détection des singularités et optimisation des trajectoires.</p></div>
 
-  <div style="text-align:center;margin-top:3rem;">
+  <div class="detail-section"><h2>Animation de la pince</h2><div class="vid-wrap"><video controls playsinline preload="metadata" poster="bras-robotise.jpg"><source src="pince.mp4" type="video/mp4"></video><div class="media-cap">Animation de ma pince dans SolidWorks (vidéo filmée à l’écran)</div></div></div>
+<div style="text-align:center;margin-top:3rem;">
     <a href="projets.html" class="btn-ghost">← Voir tous les projets</a>
   </div>
 </div>
 <footer>
   <span>© 2026 Marvin Lorenzo Kamdem Kamgang</span>
-  <span>Alternance Système Embarqué – Mécatronique – Conception Électronique — Sept. 2026</span>
+  <span>Alternance Système Embarqué – Mécatronique – Conception Électronique — Disponible dès que possible</span>
 </footer>
 <script>const observer = new IntersectionObserver(
   entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
