@@ -186,6 +186,12 @@ footer a { color:var(--accent); }
 .detail-section h2{font-size:1.3rem;color:var(--acl);margin-bottom:1rem;padding-bottom:.5rem;border-bottom:2px solid var(--border);}
 .detail-section p{color:var(--txt2);line-height:1.75;font-size:.92rem;}
 </style>
+<style>
+.fig-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,340px));gap:1rem;margin:1rem 0;}
+.fig{margin:0;} .fig img{width:100%;display:block;border-radius:12px;border:1px solid var(--border);}
+.fig figcaption,.media-cap{font-size:.78rem;color:var(--txt2);margin-top:.4rem;}
+.vid-wrap{max-width:340px;margin:1rem 0;} .vid-wrap video{width:100%;border-radius:12px;border:1px solid var(--border);background:#000;}
+</style>
 </head>
 <body>
 <header>
@@ -219,7 +225,9 @@ footer a { color:var(--accent); }
 
   <div class="spec-grid"><div class="spec-card"><div class="spec-label">Microcontrôleur</div><div class="spec-value">ESP32</div></div><div class="spec-card"><div class="spec-label">Auth 1</div><div class="spec-value">RFID MFRC522</div></div><div class="spec-card"><div class="spec-label">Auth 2</div><div class="spec-value">Clavier 4x4</div></div><div class="spec-card"><div class="spec-label">Affichage</div><div class="spec-value">OLED 128x64</div></div><div class="spec-card"><div class="spec-label">Actionneur</div><div class="spec-value">Servo-moteur</div></div><div class="spec-card"><div class="spec-label">Outil</div><div class="spec-value">Cirkit AI</div></div></div>
 
-  <div class="detail-section"><h2>Double Authentification</h2><p>Première couche : lecture du badge RFID (module MFRC522) — seuls les badges autorisés sont reconnus. Deuxième couche : saisie du code PIN sur clavier membranaire 4x4. Les deux validations doivent réussir pour ouvrir la serrure.</p></div><div class="detail-section"><h2>Interface Utilisateur</h2><p>Écran OLED 128x64 pour le retour visuel en temps réel : messages d'accueil, demande de PIN, confirmation ou refus d'accès. Le capteur SG290 permet une interaction tactile supplémentaire.</p></div><div class="detail-section"><h2>Actionneur</h2><p>Servo-moteur qui actionne mécaniquement la serrure lors d'une authentification réussie. Retour à la position fermée automatique après un délai configurable.</p></div><div class="detail-section"><h2>Conception & Simulation</h2><p>Circuit complet conçu et simulé sur Cirkit AI avant la réalisation physique — vérification du câblage, des niveaux logiques et de l'alimentation. Prototype physique fonctionnel réalisé sur breadboard.</p></div>
+  <div class="detail-section"><h2>Double Authentification</h2><p>Première couche : lecture du badge RFID (module MFRC522) — seuls les badges autorisés sont reconnus. Deuxième couche : saisie du code PIN sur clavier membranaire 4x4. Les deux validations doivent réussir pour ouvrir la serrure.</p></div><div class="detail-section"><h2>Interface Utilisateur</h2><p>Écran OLED 128x64 pour le retour visuel en temps réel : messages d'accueil, demande de PIN, confirmation ou refus d'accès.</p></div><div class="detail-section"><h2>Actionneur</h2><p>Servo-moteur qui actionne mécaniquement la serrure lors d'une authentification réussie.</p></div><div class="detail-section"><h2>Le prototype en fonctionnement</h2><div class="vid-wrap"><video controls playsinline preload="metadata" poster="maison-poster.jpg"><source src="maison-connectee.mp4" type="video/mp4"></video><div class="media-cap">Prototype sur breadboard : lecteur RFID, clavier membranaire, écran OLED, servomoteur et batterie LiPo</div></div></div>
+<div class="detail-section"><h2>Câblage de l’ESP32</h2><div class="fig-grid"><figure class="fig"><a href="maison-esp32.jpg" target="_blank"><img src="maison-esp32.jpg" alt="ESP32 câblé sur breadboard" loading="lazy"></a><figcaption>L’ESP32 câblé sur la breadboard</figcaption></figure></div></div>
+<div class="detail-section"><h2>Conception & Simulation</h2><p>Circuit conçu et simulé sur Cirkit AI avant la réalisation physique. Prototype physique fonctionnel réalisé sur breadboard, alimenté par une batterie LiPo.</p></div>
 
   <div style="text-align:center;margin-top:3rem;">
     <a href="projets.html" class="btn-ghost">← Voir tous les projets</a>

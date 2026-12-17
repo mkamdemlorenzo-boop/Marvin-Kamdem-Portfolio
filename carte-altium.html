@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conception de carte électronique sous Altium — Marvin Kamdem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500&display=swap">
+  <style>
+
+:root {
+  --bg:      #050F1C;
+  --bg2:     #0B2237;
+  --card:    #0F2540;
+  --navy:    #1A3A5C;
+  --accent:  #2E86C1;
+  --acl:     #64B5F6;
+  --glow:    rgba(46,134,193,0.22);
+  --txt:     #E8F4FD;
+  --txt2:    #7FA8C9;
+  --border:  rgba(46,134,193,0.16);
+  --green:   #4CAF82;
+  --r:       12px;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Inter', sans-serif; background:var(--bg); color:var(--txt); line-height:1.65; -webkit-font-smoothing:antialiased; }
+a { text-decoration:none; color:inherit; }
+ul { list-style:none; }
+img { max-width:100%; display:block; }
+
+h1,h2,h3,h4 { font-family:'Space Grotesk', sans-serif; font-weight:700; line-height:1.15; }
+.section-eye { font-family:'Space Grotesk',sans-serif; font-size:.72rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:.55rem; }
+.section-eye.centered { text-align:center; }
+h2.centered { text-align:center; margin-bottom:2.8rem; }
+
+.navbar { position:fixed; top:0; width:100%; z-index:200; background:rgba(5,15,28,.88); backdrop-filter:blur(14px); border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; padding:0 6%; height:62px; }
+.logo { font-family:'Space Grotesk',sans-serif; font-size:1.25rem; font-weight:700; color:var(--txt); }
+.logo span { color:var(--accent); }
+.nav-links { display:flex; align-items:center; gap:2rem; }
+.nav-links a { color:var(--txt2); font-size:.88rem; font-weight:500; transition:color .18s; }
+.nav-links a:hover, .nav-links a.active { color:var(--acl); }
+.nav-cta { background:var(--accent); color:#fff !important; padding:.38rem 1.1rem; border-radius:6px; font-size:.82rem; font-weight:600; transition:opacity .18s; }
+.nav-cta:hover { opacity:.82; }
+.nav-toggle { display:none; background:none; border:none; color:var(--txt); font-size:1.3rem; cursor:pointer; }
+
+.btn-primary { background:var(--accent); color:#fff; padding:.7rem 1.7rem; border-radius:8px; font-family:'Space Grotesk',sans-serif; font-size:.92rem; font-weight:600; transition:all .2s; display:inline-block; }
+.btn-primary:hover { background:var(--acl); color:#0B2237; transform:translateY(-2px); }
+.btn-ghost { border:1px solid var(--border); color:var(--txt2); padding:.7rem 1.7rem; border-radius:8px; font-family:'Space Grotesk',sans-serif; font-size:.92rem; font-weight:500; transition:all .2s; display:inline-block; }
+.btn-ghost:hover { border-color:var(--accent); color:var(--acl); transform:translateY(-2px); }
+
+.section { padding:5.5rem 8%; }
+.section h2 { font-size:clamp(1.7rem,3vw,2.4rem); margin-bottom:1rem; }
+
+.hero { min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:8rem 8% 5rem; position:relative; overflow:hidden; }
+.hero::before { content:''; position:absolute; inset:0; background-image: linear-gradient(rgba(46,134,193,.055) 1px,transparent 1px), linear-gradient(90deg,rgba(46,134,193,.055) 1px,transparent 1px); background-size:50px 50px; pointer-events:none; }
+.hero::after { content:''; position:absolute; top:-20%; left:-10%; width:70vw; height:70vw; background:radial-gradient(circle,rgba(46,134,193,.09) 0%,transparent 65%); pointer-events:none; }
+.hero-content { position:relative; z-index:1; max-width:680px; }
+.eyebrow { display:inline-block; font-size:.75rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); border:1px solid var(--border); padding:.28rem .9rem; border-radius:20px; margin-bottom:1.6rem; }
+.hero h1 { font-size:clamp(2.8rem,5.5vw,4.4rem); margin-bottom:1.1rem; }
+.grad { background:linear-gradient(135deg,var(--acl) 0%,var(--accent) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.lead { font-size:1.05rem; color:var(--txt2); max-width:540px; margin-bottom:2.2rem; line-height:1.7; }
+.hero-cta { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:3.5rem; }
+.hero-tools { position:relative; z-index:1; display:flex; flex-wrap:wrap; gap:.5rem; padding-top:2rem; border-top:1px solid var(--border); }
+.hero-tools span { background:rgba(46,134,193,.1); border:1px solid var(--border); color:var(--txt2); padding:.3rem .85rem; border-radius:20px; font-size:.78rem; font-weight:500; }
+
+.about { background:var(--bg2); }
+.about-inner { display:grid; grid-template-columns:280px 1fr; gap:4rem; align-items:center; }
+.about-photo { display:flex; flex-direction:column; align-items:center; gap:1rem; }
+.photo-placeholder { width:200px; height:200px; border-radius:var(--r); background:var(--navy); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-size:2.5rem; font-weight:700; color:var(--acl); }
+.avail-badge { display:inline-flex; align-items:center; gap:.5rem; background:rgba(76,175,130,.12); border:1px solid rgba(76,175,130,.3); color:var(--green); padding:.35rem 1rem; border-radius:20px; font-size:.78rem; font-weight:600; }
+.about-text h2 { font-size:clamp(1.5rem,2.5vw,2rem); margin:.4rem 0 1rem; }
+.about-text p { color:var(--txt2); font-size:.92rem; margin-bottom:.9rem; }
+.about-text strong { color:var(--acl); font-weight:600; }
+.about-stats { display:flex; gap:2.5rem; margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border); }
+.stat-n { display:block; font-family:'Space Grotesk',sans-serif; font-size:2rem; font-weight:700; color:var(--acl); }
+.stat-l { font-size:.75rem; color:var(--txt2); text-transform:uppercase; letter-spacing:.05em; }
+
+.skills-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; }
+.skill-card { background:var(--card); border:1px solid var(--border); border-radius:var(--r); padding:2rem; transition:all .28s; }
+.skill-card:hover { border-color:var(--accent); transform:translateY(-4px); box-shadow:0 14px 40px var(--glow); }
+.skill-ico { font-size:2rem; margin-bottom:1.1rem; }
+.skill-card h3 { font-size:.95rem; color:var(--acl); margin-bottom:1rem; font-weight:600; }
+.skill-card li { font-size:.85rem; color:var(--txt2); padding:.22rem 0; border-bottom:1px solid rgba(46,134,193,.08); }
+.skill-card li:last-child { border-bottom:none; }
+
+.feat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; margin-bottom:2rem; }
+.feat-card { background:var(--card); border:1px solid var(--border); border-radius:var(--r); overflow:hidden; transition:all .28s; display:block; }
+.feat-card:hover { border-color:var(--accent); transform:translateY(-5px); box-shadow:0 16px 48px var(--glow); }
+.feat-img { height:160px; background:linear-gradient(135deg,var(--c1),var(--c2)); position:relative; overflow:hidden; }
+.feat-body { padding:1.3rem; }
+.feat-type { font-size:.68rem; text-transform:uppercase; letter-spacing:.1em; color:var(--txt2); font-weight:600; }
+.feat-body h3 { font-size:1rem; font-weight:700; margin:.3rem 0 .5rem; }
+.feat-body p { font-size:.82rem; color:var(--txt2); margin-bottom:.9rem; line-height:1.5; }
+.feat-tag { display:inline-block; background:rgba(46,134,193,.12); border:1px solid rgba(46,134,193,.2); color:var(--acl); padding:.18rem .65rem; border-radius:20px; font-size:.7rem; font-weight:500; margin-right:.3rem; }
+
+.page-header { padding:7.5rem 8% 3rem; background:linear-gradient(180deg,var(--bg2) 0%,var(--bg) 100%); border-bottom:1px solid var(--border); }
+.page-header h1 { font-size:clamp(2rem,4vw,3rem); margin-bottom:.5rem; }
+.page-header p { color:var(--txt2); font-size:.95rem; }
+
+.filter-tabs { display:flex; gap:.7rem; margin-bottom:2.5rem; flex-wrap:wrap; }
+.filter-btn { background:transparent; border:1px solid var(--border); color:var(--txt2); padding:.42rem 1.2rem; border-radius:24px; font-size:.83rem; font-weight:500; cursor:pointer; transition:all .18s; font-family:'Inter',sans-serif; }
+.filter-btn.active, .filter-btn:hover { background:var(--accent); border-color:var(--accent); color:#fff; }
+
+.projects-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:1.5rem; }
+.proj-card { background:var(--card); border:1px solid var(--border); border-radius:var(--r); overflow:hidden; transition:all .28s; }
+.proj-card:hover { border-color:var(--accent); transform:translateY(-5px); box-shadow:0 16px 48px var(--glow); }
+.proj-img { height:200px; background:linear-gradient(135deg,var(--c1),var(--c2)); overflow:hidden; }
+.proj-img img { width:100%; height:100%; object-fit:cover; }
+.proj-body { padding:1.4rem; }
+.proj-badge { font-size:.68rem; text-transform:uppercase; letter-spacing:.1em; font-weight:600; padding:.22rem .7rem; border-radius:20px; display:inline-block; margin-bottom:.5rem; }
+.badge-perso { background:rgba(46,134,193,.15); color:var(--acl); }
+.badge-acad { background:rgba(76,175,130,.15); color:var(--green); }
+.proj-body h3 { font-size:1.05rem; font-weight:700; margin-bottom:.5rem; }
+.proj-body p { font-size:.84rem; color:var(--txt2); line-height:1.55; margin-bottom:1rem; }
+.proj-tags { display:flex; flex-wrap:wrap; gap:.35rem; }
+.proj-tag { background:rgba(46,134,193,.1); border:1px solid rgba(46,134,193,.2); color:var(--acl); padding:.2rem .65rem; border-radius:20px; font-size:.7rem; font-weight:500; }
+
+.contact-layout { display:grid; grid-template-columns:1fr 1.5fr; gap:3.5rem; align-items:start; }
+.contact-info h2 { font-size:1.6rem; margin-bottom:.7rem; }
+.contact-info > p { color:var(--txt2); font-size:.9rem; margin-bottom:2rem; line-height:1.65; }
+.cinfo-item { display:flex; align-items:center; gap:1rem; margin-bottom:1.2rem; }
+.cinfo-icon { width:44px; height:44px; background:var(--card); border:1px solid var(--border); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+.cinfo-item span { font-size:.88rem; color:var(--txt2); }
+.cinfo-item a { color:var(--acl); }
+.contact-form-card { background:var(--card); border:1px solid var(--border); border-radius:var(--r); padding:2.2rem; }
+.contact-form-card h3 { font-size:1.1rem; margin-bottom:1.6rem; color:var(--acl); }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.form-group { margin-bottom:1.2rem; }
+.form-group label { display:block; font-size:.82rem; color:var(--txt2); margin-bottom:.4rem; font-weight:500; }
+.form-group input, .form-group textarea { width:100%; background:var(--bg2); border:1px solid var(--border); border-radius:8px; padding:.7rem 1rem; color:var(--txt); font-family:'Inter',sans-serif; font-size:.88rem; outline:none; resize:vertical; transition:border-color .18s; }
+.form-group input:focus, .form-group textarea:focus { border-color:var(--accent); }
+.form-group textarea { height:130px; }
+.btn-submit { width:100%; background:var(--accent); color:#fff; border:none; padding:.85rem; border-radius:8px; font-size:.92rem; font-weight:600; cursor:pointer; font-family:'Space Grotesk',sans-serif; transition:all .2s; }
+.btn-submit:hover { background:var(--acl); color:#0B2237; }
+.form-note { font-size:.75rem; color:var(--txt2); text-align:center; margin-top:.8rem; }
+.form-note a { color:var(--accent); }
+
+footer { border-top:1px solid var(--border); padding:1.8rem 8%; display:flex; align-items:center; justify-content:space-between; font-size:.82rem; color:var(--txt2); flex-wrap:wrap; gap:1rem; }
+footer a { color:var(--accent); }
+
+.reveal { opacity:0; transform:translateY(22px); transition:opacity .55s ease,transform .55s ease; }
+.reveal.visible { opacity:1; transform:none; }
+
+.see-all { text-align:center; margin-top:1rem; }
+
+@media(max-width:900px) {
+  .skills-grid { grid-template-columns:1fr 1fr; }
+  .feat-grid { grid-template-columns:1fr 1fr; }
+  .feat-grid .feat-card:last-child { display:none; }
+  .about-inner { grid-template-columns:1fr; }
+  .about-photo { flex-direction:row; justify-content:flex-start; }
+  .contact-layout { grid-template-columns:1fr; }
+}
+@media(max-width:640px) {
+  .section { padding:3.5rem 5%; }
+  .hero { padding:7rem 5% 3.5rem; }
+  .skills-grid, .feat-grid { grid-template-columns:1fr; }
+  .feat-grid .feat-card:last-child { display:block; }
+  .navbar { padding:0 5%; }
+  .nav-links { display:none; flex-direction:column; position:absolute; top:62px; left:0; width:100%; background:var(--bg2); border-bottom:1px solid var(--border); padding:1.2rem 5%; gap:1.2rem; }
+  .nav-links.open { display:flex; }
+  .nav-toggle { display:block; }
+  .form-row { grid-template-columns:1fr; }
+  .page-header { padding:6rem 5% 2rem; }
+  footer { padding:1.5rem 5%; flex-direction:column; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .reveal { opacity:1; transform:none; }
+  * { transition:none !important; animation:none !important; }
+}
+
+.proj-detail-hero{min-height:340px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.proj-detail-hero img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+.proj-detail-hero .overlay{position:absolute;inset:0;background:rgba(5,15,28,.55);}
+.proj-detail-content{position:relative;z-index:1;padding:3rem 8%;color:var(--txt);}
+.back-btn{display:inline-flex;align-items:center;gap:.5rem;color:var(--txt2);font-size:.85rem;margin-bottom:2rem;transition:color .2s;text-decoration:none;}
+.back-btn:hover{color:var(--acl);}
+.proj-detail-body{padding:3rem 8%;}
+.spec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin:2rem 0;}
+.spec-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.2rem;}
+.spec-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--txt2);margin-bottom:.4rem;}
+.spec-value{font-size:.95rem;font-weight:600;color:var(--acl);}
+.detail-section{margin-bottom:2.5rem;}
+.detail-section h2{font-size:1.3rem;color:var(--acl);margin-bottom:1rem;padding-bottom:.5rem;border-bottom:2px solid var(--border);}
+.detail-section p{color:var(--txt2);line-height:1.75;font-size:.92rem;}
+</style>
+<style>
+.media-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,320px));gap:1rem;margin:1.2rem 0;}
+.media-row img{width:100%;border-radius:12px;border:1px solid var(--border);display:block;background:#0B1A2E;}
+.media-cap{font-size:.78rem;color:var(--txt2);margin-top:.4rem;}
+.vid-wrap{max-width:360px;margin:1.2rem 0;}
+.vid-wrap video{width:100%;border-radius:12px;border:1px solid var(--border);background:#000;}
+</style>
+<style>
+.fig-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,420px));gap:1rem;margin:1rem 0;}
+.fig{margin:0;} .fig img{width:100%;display:block;border-radius:12px;border:1px solid var(--border);background:#e9ecef;}
+.fig figcaption{font-size:.78rem;color:var(--txt2);margin-top:.4rem;}
+</style>
+<style>
+.fig-wide{grid-template-columns:1fr !important;}
+.fig-wide .fig{max-width:1000px;}
+.fig.small img{max-width:520px;}
+.comp-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.86rem;}
+.comp-table th,.comp-table td{border-bottom:1px solid var(--border);padding:.6rem .7rem;text-align:left;vertical-align:top;color:var(--txt2);}
+.comp-table th{color:var(--acl);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;}
+.comp-table td:first-child{color:#fff;white-space:nowrap;font-weight:500;}
+.detail-section h3{font-size:1.02rem;color:#fff;margin:1.4rem 0 .5rem;}
+.detail-section ul{list-style:disc;color:var(--txt2);line-height:1.75;font-size:.92rem;padding-left:1.2rem;}
+.detail-section p+p{margin-top:.8rem;}
+</style>
+</head>
+<body>
+<header>
+  <nav class="navbar">
+    <a href="index.html" class="logo">MK<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="projets.html" class="active">Projets</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="CV_Marvin_Kamdem_Alternance_CAO3D.pdf" class="nav-cta" download>CV ↓</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+  </nav>
+</header>
+<div class="proj-detail-hero" style="background:linear-gradient(135deg,#0B1A2E,#1A5C8A); min-height:320px;">
+  <img src="altium-3d.jpg" alt="Carte électronique sous Altium Designer, vue 3D" onerror="this.style.display='none'">
+  <div class="overlay"></div>
+  <div class="proj-detail-content">
+    <a href="projets.html" class="back-btn">← Retour aux projets</a>
+    <span class="proj-badge badge-acad" style="display:inline-block;margin-bottom:1rem;">Académique · Avril 2026</span>
+    <h1 style="font-size:clamp(1.8rem,4vw,3rem);margin-bottom:1rem;">Conception d’une carte électronique sous Altium Designer</h1>
+    <div class="proj-tags"><span class="proj-tag">Altium Designer</span><span class="proj-tag">Schématique</span><span class="proj-tag">PCB 2 couches</span><span class="proj-tag">SG3525</span><span class="proj-tag">LMD18200</span><span class="proj-tag">DRC</span><span class="proj-tag">CMS</span></div>
+  </div>
+</div>
+<div class="proj-detail-body">
+
+<div class="detail-section"><h2>Vue d’ensemble</h2>
+<p>Ce projet couvre la chaîne complète de conception d’une carte électronique avec <strong>Altium Designer Professional</strong> : choix des composants, saisie du schéma, contrôle électrique, placement et routage du circuit imprimé, vérification des règles de conception, visualisation 3D et préparation des fichiers de fabrication.</p>
+<p>La carte s’articule autour d’un contrôleur PWM <strong>SG3525</strong> associé à un pont en H intégré <strong>LMD18200</strong>, avec une alimentation 5 V dédiée à base de régulateur 7805. C’est l’architecture classique d’une commande de moteur à courant continu par modulation de largeur d’impulsion, avec réglage de la consigne par potentiomètre.</p></div>
+
+<div class="spec-grid">
+<div class="spec-card"><div class="spec-label">Outil</div><div class="spec-value">Altium Designer 26.4</div></div>
+<div class="spec-card"><div class="spec-label">Contrôleur PWM</div><div class="spec-value">SG3525</div></div>
+<div class="spec-card"><div class="spec-label">Étage de puissance</div><div class="spec-value">LMD18200 (pont en H)</div></div>
+<div class="spec-card"><div class="spec-label">Alimentation</div><div class="spec-value">Régulateur 7805</div></div>
+<div class="spec-card"><div class="spec-label">Circuit imprimé</div><div class="spec-value">2 couches</div></div>
+<div class="spec-card"><div class="spec-label">Vérification DRC</div><div class="spec-value">0 violation</div></div>
+</div>
+
+<div class="detail-section"><h2>1. Le schéma électrique</h2>
+<p>Le schéma a été saisi dans l’éditeur schématique d’Altium, sur une feuille A4 unique, avec des alimentations <strong>VCC</strong> et <strong>GND</strong> nommées pour limiter le nombre de fils à tracer. Chaque composant est placé depuis une référence fabricant précise, ce qui permet de récupérer directement son symbole, son empreinte et son modèle 3D.</p>
+<div class="fig-grid fig-wide"><figure class="fig "><a href="altium-schema.jpg" target="_blank"><img src="altium-schema.jpg" alt="Schéma électrique complet sous Altium" loading="lazy"></a><figcaption>Schéma complet de la carte : contrôleur PWM, pont en H, alimentation 5 V et connecteurs</figcaption></figure></div>
+
+<h3>Le bloc de génération PWM : SG3525</h3>
+<p>Le <strong>SG3525</strong> (IC1, boîtier SOIC-16) est un contrôleur PWM à sortie en push-pull. Il contient un oscillateur dont la fréquence est fixée par la résistance <em>RT</em> et le condensateur <em>CT</em> (broches 5 et 6), un amplificateur d’erreur (broches 1 et 2), une entrée de démarrage progressif <em>SOFT-START</em>, une entrée <em>SHUTDOWN</em> et une broche de compensation. Il fournit également une tension de référence stable <em>VREF</em> sur la broche 16.</p>
+<p>Ici, la tension de consigne est réglée par le potentiomètre <strong>R2</strong> (10 kΩ), et un potentiomètre ajustable <strong>VR1</strong> (100 kΩ) permet d’affiner le réglage. Le condensateur C9 de 18 nF fixe la base de temps de l’oscillateur avec la résistance associée. Le rapport cyclique du signal de sortie varie ainsi avec la position du potentiomètre.</p>
+<div class="fig-grid"><figure class="fig small"><a href="altium-ic1.jpg" target="_blank"><img src="altium-ic1.jpg" alt="Zoom sur le SG3525 dans le schéma" loading="lazy"></a><figcaption>Zoom sur IC1 : SG3525ADWR2G, ses 16 broches et le condensateur de temporisation C9</figcaption></figure></div>
+
+<h3>L’étage de puissance : LMD18200</h3>
+<p>Le <strong>LMD18200</strong> (boîtier TO-220 à 11 broches) est un pont en H complet intégrant quatre transistors de puissance. Il est commandé par trois entrées logiques : <strong>PWM</strong> (vitesse), <strong>DIR</strong> (sens de rotation) et <strong>BRAKE</strong> (freinage). Le moteur se branche entre les sorties <strong>OUT1</strong> et <strong>OUT2</strong>. Le composant expose aussi une sortie de mesure de courant (<em>I SEN</em>) et un drapeau de surchauffe (<em>THERM</em>).</p>
+<p>Les condensateurs <strong>C6</strong> et <strong>C7</strong> sont câblés sur les broches <em>BS1</em> et <em>BS2</em> : ce sont les condensateurs de bootstrap, qui alimentent la commande de grille des transistors du haut du pont.</p>
+
+<h3>L’alimentation 5 V</h3>
+<p>Le régulateur linéaire <strong>7805</strong> (U2, TO-220) produit un rail 5 V à partir de la tension d’entrée. Il est encadré par des condensateurs de découplage : un électrolytique de 100 µF (<strong>EEV-TG2A101M</strong>, Panasonic) et des condensateurs céramiques de 100 nF (<strong>C0805C104K5RACTU</strong>) placés au plus près des broches, pour absorber les appels de courant et filtrer les parasites haute fréquence.</p>
+
+<h3>Connectique et signalisation</h3>
+<p>Les entrées et sorties sont regroupées sur des borniers à ressort <strong>1190363</strong> (J1, J2, J3, J5) et un connecteur 2 points <strong>42375-0002</strong> (J4). Deux LED vertes <strong>APHD1608LZGCK</strong> (D1 et D2), chacune en série avec sa résistance de limitation de courant, servent de témoins visuels.</p></div>
+
+<div class="detail-section"><h2>2. Composants utilisés</h2>
+<table class="comp-table">
+<tr><th>Repère</th><th>Référence</th><th>Rôle</th></tr>
+<tr><td>IC1</td><td>SG3525ADWR2G</td><td>Contrôleur PWM, SOIC-16</td></tr>
+<tr><td>U1</td><td>LMD18200T/NOPB</td><td>Pont en H 3 A, TO-220 à 11 broches</td></tr>
+<tr><td>U2</td><td>7805ACV</td><td>Régulateur linéaire 5 V, TO-220</td></tr>
+<tr><td>R2</td><td>PTV09A-4020U-B103</td><td>Potentiomètre 10 kΩ de consigne</td></tr>
+<tr><td>VR1</td><td>3362P-1-104LF</td><td>Potentiomètre ajustable 100 kΩ</td></tr>
+<tr><td>C11, C12</td><td>EEV-TG2A101M</td><td>Électrolytiques 100 µF, découplage de puissance</td></tr>
+<tr><td>C6, C7, C8, C10, C13, C14</td><td>C0805C104K5RACTU</td><td>Condensateurs CMS 100 nF (0805)</td></tr>
+<tr><td>C9</td><td>VJ0603Y183KXAAC</td><td>Condensateur CMS 18 nF (0603), base de temps</td></tr>
+<tr><td>D1, D2</td><td>APHD1608LZGCK</td><td>LED vertes CMS</td></tr>
+<tr><td>J1, J2, J3, J5</td><td>1190363</td><td>Borniers à ressort</td></tr>
+<tr><td>J4</td><td>42375-0002</td><td>Connecteur 2 points</td></tr>
+</table>
+<p>La carte mélange volontairement composants <strong>CMS</strong> (résistances, condensateurs céramiques, SOIC-16) et composants <strong>traversants</strong> (TO-220, électrolytiques, borniers, potentiomètre), ce qui a imposé de gérer deux types d’empreintes et deux contraintes de placement différentes.</p></div>
+
+<div class="detail-section"><h2>3. Contrôle du schéma</h2>
+<p>Avant de passer au circuit imprimé, le schéma a été compilé pour détecter les erreurs de connexion. Altium signale notamment les nets sans source de signal, les fils non connectés et les broches flottantes. Le projet se compile avec succès, ce qui permet de transférer le schéma vers le PCB.</p>
+<div class="fig-grid"><figure class="fig small"><a href="altium-erc.jpg" target="_blank"><img src="altium-erc.jpg" alt="Messages de compilation du schéma" loading="lazy"></a><figcaption>Panneau Messages après compilation du schéma : avertissements puis « Compile successful »</figcaption></figure></div></div>
+
+<div class="detail-section"><h2>4. Placement et routage du PCB</h2>
+<p>Le schéma a ensuite été transféré dans l’éditeur PCB. La carte est un circuit <strong>deux couches</strong> (Top et Bottom) avec <strong>quatre trous de fixation</strong> dans les angles. Le travail de conception a porté sur :</p>
+<ul>
+<li><strong>Le placement</strong> : regroupement des composants par fonction (chaîne PWM, étage de puissance, alimentation, connectique) et découplages placés au plus près des broches d’alimentation des circuits.</li>
+<li><strong>Le routage</strong> : tracé des pistes sur les deux couches.</li>
+<li><strong>Le plan de cuivre</strong> : un large polygone de cuivre sur la couche Top, parsemé d’une grille régulière de trous.</li>
+</ul>
+<div class="fig-grid"><figure class="fig small"><a href="altium-pcb.jpg" target="_blank"><img src="altium-pcb.jpg" alt="Routage 2D du PCB sous Altium" loading="lazy"></a><figcaption>Vue 2D du PCB : pistes de la couche Bottom (bleu), cuivre de la couche Top (rouge) et contours des composants (jaune)</figcaption></figure></div>
+<p>Au cours du routage, la vérification des connexions a signalé quatre erreurs de type <em>Un-Routed Net</em> : des liaisons du schéma qui n’étaient pas encore reliées par une piste. Elles ont toutes été traitées avant la vérification finale.</p>
+<div class="fig-grid"><figure class="fig small"><a href="altium-routage-erreurs.jpg" target="_blank"><img src="altium-routage-erreurs.jpg" alt="Erreurs de routage détectées" loading="lazy"></a><figcaption>Panneau Messages : les quatre erreurs « Un-Routed Net » détectées pendant le routage</figcaption></figure></div></div>
+
+<div class="detail-section"><h2>5. Règles de conception et vérification (DRC)</h2>
+<p>Le <strong>Design Rule Check</strong> compare le dessin du PCB à un ensemble de règles définies dans Altium. Les règles actives sur cette carte sont :</p>
+<ul>
+<li><strong>Clearance</strong> : distance minimale de 0,254 mm entre deux objets de cuivre.</li>
+<li><strong>Court-circuit</strong> : interdit entre deux nets différents.</li>
+<li><strong>Un-Routed Net</strong> : toute connexion du schéma doit être routée.</li>
+<li><strong>Largeur de piste</strong> : minimum 0,25 mm, maximum 0,508 mm, valeur préférée 0,254 mm.</li>
+<li><strong>Topologie de routage</strong> : chemin le plus court.</li>
+<li><strong>Polygone modifié</strong> : les polygones doivent être à jour.</li>
+<li><strong>Connexion aux plans de cuivre</strong> : relief connect, avec expansion de 0,508 mm, largeur de conducteur de 0,254 mm, entrefer de 0,254 mm et 4 liaisons.</li>
+</ul>
+<p>Le rapport final, généré le 20 avril 2026, indique <strong>0 avertissement et 0 violation de règle</strong> sur toutes les règles ci-dessus.</p>
+<div class="fig-grid fig-wide"><figure class="fig "><a href="altium-drc.jpg" target="_blank"><img src="altium-drc.jpg" alt="Rapport DRC Altium" loading="lazy"></a><figcaption>Rapport Design Rule Verification : 0 avertissement, 0 violation</figcaption></figure></div></div>
+
+<div class="detail-section"><h2>6. Visualisation 3D</h2>
+<p>Altium génère un modèle 3D de la carte à partir des empreintes et des modèles de composants. Cette vue permet de contrôler l’encombrement, la hauteur des composants (condensateurs électrolytiques, TO-220, borniers), la position des connecteurs en bord de carte et le dégagement autour du pont en H avant toute fabrication.</p>
+<div class="fig-grid fig-wide"><figure class="fig "><a href="altium-3d.jpg" target="_blank"><img src="altium-3d.jpg" alt="Vue 3D de la carte sous Altium" loading="lazy"></a><figcaption>Rendu 3D de la carte : borniers à ressort, SOIC-16, régulateur et pont en H en boîtier TO-220, électrolytiques Panasonic</figcaption></figure></div></div>
+
+<div class="detail-section"><h2>7. Préparation à la fabrication</h2>
+<p>Un document <strong>CAM</strong> (CAMtastic) a été créé dans le projet pour préparer les fichiers destinés au fabricant de circuits imprimés : couches de cuivre, sérigraphie, masque de soudure et perçages. C’est l’étape qui transforme le dessin Altium en fichiers exploitables en production.</p></div>
+
+<div class="detail-section"><h2>Compétences mises en œuvre</h2>
+<p>Saisie de schéma hiérarchisée par fonction, sélection de composants à partir de références fabricants, gestion d’empreintes CMS et traversantes, placement et routage deux couches, définition et vérification de règles de conception, lecture d’un rapport DRC, génération d’une vue 3D et préparation des fichiers de fabrication.</p>
+<div class="proj-tags" style="margin-top:1rem"><span class="proj-tag">Altium Designer</span><span class="proj-tag">Schématique</span><span class="proj-tag">Routage PCB</span><span class="proj-tag">DRC</span><span class="proj-tag">Modèle 3D</span><span class="proj-tag">CAM</span><span class="proj-tag">Électronique de puissance</span></div></div>
+
+<div style="text-align:center;margin-top:3rem;">
+  <a href="projets.html" class="btn-ghost">← Voir tous les projets</a>
+</div>
+</div>
+<footer>
+  <span>© 2026 Marvin Lorenzo Kamdem Kamgang</span>
+  <span>Alternance Système Embarqué – Mécatronique – Conception Électronique — Disponible dès que possible</span>
+</footer>
+<script>const observer = new IntersectionObserver(
+  entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+  { threshold: 0.12 }
+);
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const page = location.pathname.split('/').pop() || 'index.html';
+document.querySelectorAll('.nav-links a').forEach(a => {
+  const href = a.getAttribute('href');
+  if (href === page || (page === '' && href === 'index.html')) a.classList.add('active');
+  else a.classList.remove('active');
+});
+
+const toggle = document.querySelector('.nav-toggle');
+const links  = document.querySelector('.nav-links');
+if (toggle && links) {
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+}
+
+const filterBtns = document.querySelectorAll('.filter-btn');
+const projCards  = document.querySelectorAll('.proj-card');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.dataset.filter;
+    projCards.forEach(card => {
+      card.style.display = cat === 'all' || card.dataset.cat === cat ? 'block' : 'none';
+    });
+  });
+});
+</script>
+</body>
+</html>
